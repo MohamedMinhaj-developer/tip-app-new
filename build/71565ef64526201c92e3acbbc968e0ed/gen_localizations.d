@@ -1,0 +1,1 @@
+ F:\\Parallax\\Projects\\tip_app\\.dart_tool\\flutter_gen\\gen_l10n\\app_localizations_en.dart F:\\Parallax\\Projects\\tip_app\\.dart_tool\\flutter_gen\\gen_l10n\\app_localizations.dart:  F:\\Parallax\\Projects\\tip_app\\l10n.yaml F:\\Parallax\\Projects\\tip_app\\lib/l10n\\en.arb

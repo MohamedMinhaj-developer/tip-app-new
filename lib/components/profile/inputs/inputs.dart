@@ -1,0 +1,14 @@
+export 'account_number.dart';
+export 'first_name.dart';
+export 'last_name.dart';
+export 'bank_name.dart';
+export 'bio.dart';
+export 'city.dart';
+export 'country.dart';
+export 'dob.dart';
+export 'email.dart';
+export 'address.dart';
+export 'iban.dart';
+export 'image.dart';
+export 'phone.dart';
+export 'whatsapp.dart';

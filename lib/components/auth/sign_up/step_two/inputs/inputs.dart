@@ -1,0 +1,10 @@
+export 'address.dart';
+export 'bio.dart';
+export 'city.dart';
+export 'country.dart';
+export 'dob.dart';
+export 'first_name.dart';
+export 'last_name.dart';
+export 'image.dart';
+export 'phone.dart';
+export 'whatsapp.dart';
