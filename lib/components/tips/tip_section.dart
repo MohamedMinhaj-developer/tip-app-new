@@ -31,9 +31,6 @@ class _TipSectionState extends State<TipSection> {
 
   @override
   void dispose() {
-    GlobalKeys.navigatorKey.currentContext!
-        .read<TipBloc>()
-        .add(ResetTipInputs());
     _controller.dispose();
     super.dispose();
   }
@@ -62,6 +59,7 @@ class _TipSectionState extends State<TipSection> {
 
     return SingleChildScrollView(
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Container(
             width: screenWidth,
@@ -134,13 +132,40 @@ class _TipSectionState extends State<TipSection> {
                                 signed: false,
                               ),
                               inputFormatters: [decimalPointFormatter(2)],
+                              onChange: (value) {
+                                // Update the Bloc state as the user types
+                                if (value.isNotEmpty) {
+                                  final amount = double.tryParse(value) ?? 0.0;
+                                  // Ensure the amount is not negative
+                                  if (amount >= 0) {
+                                    context
+                                        .read<TipBloc>()
+                                        .add(SetTipAmount(amount));
+                                  } else {
+                                    // If negative, set to 0
+                                    context
+                                        .read<TipBloc>()
+                                        .add(SetTipAmount(0.0));
+                                    _controller.text = '0.00';
+                                  }
+                                }
+                              },
                               onTapOutside: (e) {
                                 FocusScope.of(context).unfocus();
-                                final amount = double.parse(_controller.text);
+                                final amount =
+                                    double.tryParse(_controller.text) ?? 0.0;
+                                // Ensure the amount is not negative
+                                final validAmount = amount >= 0 ? amount : 0.0;
                                 context
                                     .read<TipBloc>()
-                                    .add(SetTipAmount(amount));
-                                _controller.text = amount.toStringAsFixed(2);
+                                    .add(SetTipAmount(validAmount));
+                                _controller.text =
+                                    validAmount.toStringAsFixed(2);
+                              },
+                              // Add focus node to detect when the field is focused
+                              onTap: () {
+                                // Show keyboard when tapped
+                                FocusScope.of(context).requestFocus();
                               },
                             ),
                           ),
@@ -166,21 +191,30 @@ class _TipSectionState extends State<TipSection> {
                   style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                       fontSize: 13, color: const Color.fromARGB(255, 0, 0, 0)),
                 ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 15),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Icon(Icons.edit),
-                    ],
-                  ),
-                )
+                // Padding(
+                //   padding:
+                //       const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+                //   child: Row(
+                //     mainAxisAlignment: MainAxisAlignment.end,
+                //     children: [
+                //       GestureDetector(
+                //         onTap: () {
+                //           // Focus on the text field to allow custom input
+                //           FocusScope.of(context).requestFocus();
+                //         },
+                //         child: Tooltip(
+                //           message: 'Enter custom amount',
+                //           child: Icon(Icons.edit, color: AppColors.primary),
+                //         ),
+                //       ),
+                //     ],
+                //   ),
+                // )
               ],
             ),
           ),
-          SizedBox(
-            height: getSizedBoxHeight(),
-          ),
+          // Improved spacing between the tip amount card and the button
+          const SizedBox(height: 40),
           SizedBox(
             width: 350,
             child: BlocBuilder<TipBloc, TipState>(
@@ -203,7 +237,7 @@ class _TipSectionState extends State<TipSection> {
                   buttonTitle,
                   hasBlackBorder: true,
                   onPressed: () {
-                    final tipAmount = double.parse(_controller.text);
+                    final tipAmount = double.tryParse(_controller.text) ?? 0.0;
 
                     final currentState = context.read<TipBloc>().state;
 

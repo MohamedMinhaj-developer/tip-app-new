@@ -4,10 +4,7 @@ import 'package:tipapp/services/auth/dto/sign_up.dart';
 import 'package:tipapp/services/core/api.service.dart';
 import 'package:tipapp/services/core/cache.service.dart';
 import 'package:tipapp/services/user/model/user.dart';
-import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/utils/cache.dart';
-
-import '../../utils/mappers.dart';
 
 class AuthService {
   static Future<User?> getCurrentUser({bool useCache = true}) async {
@@ -19,6 +16,8 @@ class AuthService {
         expiry: const Duration(minutes: 5),
         useCache: useCache,
       );
+      print('Current User details////////// $result');
+
       if (result == null) return null;
       return User.fromJson(result);
     } catch (e, stackTrace) {

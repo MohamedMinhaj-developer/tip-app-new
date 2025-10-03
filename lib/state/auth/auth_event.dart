@@ -49,4 +49,6 @@ class DeleteAccount extends AuthEvent {
   const DeleteAccount(this.context);
 }
 
-class Reset extends AuthEvent {}
+class Reset extends AuthEvent {
+  
+}

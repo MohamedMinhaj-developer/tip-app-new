@@ -11,7 +11,6 @@ import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/state/notification/notification_bloc.dart';
 import 'package:tipapp/utils/size.dart';
 
-import '../../services/core/cache.service.dart';
 import '../../services/user/model/user_role.dart';
 import 'mobile/mobile.dart';
 

@@ -7,13 +7,13 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:optional/optional_internal.dart';
 import 'package:tipapp/components/common/core/core.dart';
+import 'package:tipapp/routes/routes.dart';
 import 'package:tipapp/services/tip/tip.service.dart';
 import 'package:tipapp/services/user/user.service.dart';
 import 'package:tipapp/state/auth/auth_bloc.dart';
 import 'package:tipapp/types/server_data.dart';
 import 'package:tipapp/utils/utils.dart';
 
-import '../../screens/tips/give_tip.dart';
 import '../../services/storage/storage.service.dart';
 
 part 'tip_event.dart';
@@ -114,10 +114,7 @@ class TipBloc extends Bloc<TipEvent, TipState> {
       } else {
         // Navigate to GiveTips screen
         if (event.context.mounted) {
-          Navigator.push(
-            event.context,
-            MaterialPageRoute(builder: (context) => GiveTips()),
-          );
+          Navigator.pushNamed(event.context, Routes.giveTips);
         }
       }
     });

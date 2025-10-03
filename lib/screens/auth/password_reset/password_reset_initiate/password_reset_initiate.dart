@@ -15,7 +15,6 @@ class ForgotPasswordInitiate extends StatefulWidget {
 }
 
 class _ForgotPasswordInitiateState extends State<ForgotPasswordInitiate> {
-  
   @override
   void dispose() {
     BlocProvider.of<PasswordResetBloc>(context).add(Reset());
@@ -29,6 +28,7 @@ class _ForgotPasswordInitiateState extends State<ForgotPasswordInitiate> {
         slivers: [
           CustomAppBar(
             onBackPress: Navigator.of(context).pop,
+            showNotifications: false,
           ),
           SliverList(
             delegate: SliverChildListDelegate(
@@ -37,8 +37,10 @@ class _ForgotPasswordInitiateState extends State<ForgotPasswordInitiate> {
                   context: context,
                   removeTop: true,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: universalPadding),
-                    child: ResponsiveSizer(builder: (context, orientation, screenType) {
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: universalPadding),
+                    child: ResponsiveSizer(
+                        builder: (context, orientation, screenType) {
                       return const Mobile(); // TODO: Change to the lines below to switch between mobile and tablet layouts
                       // if (screenType == ScreenType.mobile) return const Mobile();
                       // return const Tablet();

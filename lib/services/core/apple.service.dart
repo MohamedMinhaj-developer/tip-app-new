@@ -3,16 +3,18 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class AppleService {
   static Future<OAuthCredential?> login() async {
-    final AuthorizationCredentialAppleID appleIDCredential = await SignInWithApple.getAppleIDCredential(
+    final AuthorizationCredentialAppleID appleIDCredential =
+        await SignInWithApple.getAppleIDCredential(
       scopes: [
         AppleIDAuthorizationScopes.email,
         AppleIDAuthorizationScopes.fullName,
       ],
     );
     final OAuthCredential credential = OAuthProvider("apple.com").credential(
-      idToken: appleIDCredential.identityToken,
-      accessToken: appleIDCredential.authorizationCode,
-    );
+        idToken: appleIDCredential.identityToken,
+        accessToken: appleIDCredential.authorizationCode,
+        rawNonce: appleIDCredential.givenName,
+        secret: appleIDCredential.familyName);
     return credential;
   }
 }

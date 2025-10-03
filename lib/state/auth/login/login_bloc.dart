@@ -43,21 +43,25 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
             }
           }
         } else {
-          final userCredential =
-              await AuthBloc.getSocialUserCredential(event.context, event.type);
-          if (userCredential?.user != null && event.context.mounted) {
-            final result = await AuthService.initiateSocialLogin(
-                userCredential!.user!.email!);
-            if (result != null && event.context.mounted) {
-              await CacheService.setAPIAccessToken(result.accessToken);
+          try {
+            final userCredential = await AuthBloc.getSocialUserCredential(
+                event.context, event.type);
+            if (userCredential?.user != null && event.context.mounted) {
+              final result = await AuthService.initiateSocialLogin(
+                  userCredential!.user!.email!);
+              if (result != null && event.context.mounted) {
+                await CacheService.setAPIAccessToken(result.accessToken);
 
-              User? user = await AuthService.getCurrentUser(useCache: false);
-              user ??= result.user;
-              if (event.context.mounted) {
-                authbloc.add(Authenticate(
-                    event.context, user.inflate(userCredential.user!)));
+                User? user = await AuthService.getCurrentUser(useCache: false);
+                user ??= result.user;
+                if (event.context.mounted) {
+                  authbloc.add(Authenticate(
+                      event.context, user.inflate(userCredential.user!)));
+                }
               }
             }
+          } catch (e, stackTrace) {
+            print('Google Sign/////////// $e $stackTrace');
           }
         }
         emit(state.copyWith(loading: false));
@@ -77,4 +81,3 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
     });
   }
 }
-

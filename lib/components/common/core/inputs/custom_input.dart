@@ -266,7 +266,8 @@ class CustomInput extends StatelessWidget {
             (event) {
               FocusManager.instance.primaryFocus?.unfocus();
             },
-        initialValue: value,
+        // Only use initialValue if controller is not provided
+        initialValue: controller == null ? value : null,
         decoration: inputDecoration.copyWith(
           prefixIcon: prefixIcon,
           suffixIcon: suffixIcon,

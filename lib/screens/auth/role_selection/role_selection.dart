@@ -79,6 +79,7 @@ class RoleSelection extends StatelessWidget {
                       }
                     }
                   : null,
+              showNotifications: false,
             ),
             SliverList(
               delegate: SliverChildListDelegate(

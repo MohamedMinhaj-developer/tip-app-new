@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Tip App 2</string>
+    <string name="app_name">Tip App</string>
     <string name="facebook_app_id">2691391821043447</string>
     <string name="facebook_client_token">77b5f06f8d844722e13c1d52f426e4f5</string>
 </resources>

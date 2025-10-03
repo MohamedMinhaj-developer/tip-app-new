@@ -1,6 +1,6 @@
 import 'dart:io';
-
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -31,15 +31,22 @@ void main() async {
   }
   Secrets.load();
   List<Future> futures = [];
-  if (DefaultFirebaseOptions.currentPlatform != null && Firebase.apps.isEmpty) {
+  if (Firebase.apps.isEmpty) {
     futures.add(
         Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
-            .then((result) {
-      return FCMService.initialize();
+            .then((result) async {
+      try {
+        await FCMService.initialize();
+      } catch (e) {
+        // Log the error but don't let it prevent app startup
+        if (kDebugMode) {
+          print('FCM initialization error: $e');
+        }
+      }
     }));
   }
   futures.add(AuthService.getCurrentUser());
-  final futureResults = await Future.wait(futures);
+  final futureResults = await Future.wait(futures, eagerError: false);
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarBrightness: Brightness.light));
@@ -95,7 +102,7 @@ class _MyAppState extends State<MyApp> {
             supportedLocales: AppLocalizations.supportedLocales,
             locale: Locale(globalState.locale),
             onGenerateRoute: Routes.onGenerateRoute,
-            home: MainScreen());
+            home: const MainScreen());
       },
     ));
   }

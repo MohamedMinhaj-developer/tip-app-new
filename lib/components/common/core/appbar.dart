@@ -8,6 +8,7 @@ import 'package:tipapp/routes/routes.dart';
 
 class CustomAppBar extends StatelessWidget {
   final bool settings;
+  final bool showNotifications;
   final VoidCallback? onBackPress;
   final List<Widget>? actions;
 
@@ -15,6 +16,7 @@ class CustomAppBar extends StatelessWidget {
     super.key,
     this.onBackPress,
     this.settings = false,
+    this.showNotifications = true,
     this.actions,
   });
 
@@ -49,27 +51,28 @@ class CustomAppBar extends StatelessWidget {
               )),
 
         // Add Notification Icon
-        GestureDetector(
-          onTap: () {
-            // Handle notification icon tap, e.g., navigate to a notifications page
-            Navigator.pushNamed(
-                context, Routes.notifications); // Replace with your route
-          },
-          child: Padding(
-            padding: const EdgeInsets.only(
-              right: 18,
-            ),
-            child: SvgPicture.asset(
-              'assets/images/svg/notifications.svg', // Path to your SVG file
-              height: 24,
-              width: 24,
-              color: AppColors.primary, // Change the color if needed
+        if (showNotifications)
+          GestureDetector(
+            onTap: () {
+              // Handle notification icon tap, e.g., navigate to a notifications page
+              Navigator.pushNamed(
+                  context, Routes.notifications); // Replace with your route
+            },
+            child: Padding(
+              padding: const EdgeInsets.only(
+                right: 18,
+              ),
+              child: SvgPicture.asset(
+                'assets/images/svg/notifications.svg', // Path to your SVG file
+                height: 24,
+                width: 24,
+                color: AppColors.primary, // Change the color if needed
+              ),
             ),
           ),
-        ),
 
         if (actions != null) ...actions!,
-        if (settings || actions != null)
+        if (settings || actions != null || showNotifications)
           const SizedBox(width: universalPadding),
       ],
     );

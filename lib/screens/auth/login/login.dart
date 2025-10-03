@@ -16,7 +16,7 @@ class Login extends StatelessWidget {
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          const CustomAppBar(),
+          const CustomAppBar(showNotifications: false),
           SliverList(
             delegate: SliverChildListDelegate(
               [
